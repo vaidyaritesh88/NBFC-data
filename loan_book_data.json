@@ -1,0 +1,455 @@
+{
+  "BAF": {
+    "name": "Bajaj Finance",
+    "as_of": "Q4 FY25 (Mar 2025)",
+    "total_aum_cr": 416661,
+    "segments": {
+      "Mortgages (incl BHFL)": 31,
+      "Urban B2C Loans": 21,
+      "SME Lending": 12,
+      "Urban Sales Finance": 7,
+      "Commercial Lending": 7,
+      "Loan Against Securities": 6,
+      "Rural B2C Loans": 5,
+      "Two & Three Wheeler Finance": 4,
+      "Car Loans": 3,
+      "Gold Loans": 2,
+      "Rural Sales Finance": 2
+    },
+    "notes": "",
+    "source": "https://cms-assets.bajajfinserv.in/is/content/bajajfinance/bajaj-finance-q4-fy25-international-investor-Presentationpdf"
+  },
+  "CIFC": {
+    "name": "Cholamandalam Investment & Finance",
+    "as_of": "Q4 FY25 (Mar 2025)",
+    "total_aum_cr": 184746,
+    "segments": {
+      "Vehicle Finance": 54,
+      "Loan Against Property (LAP)": 18,
+      "Home Loans (via CFHL)": 8,
+      "CSEL (Consumer & Small Enterprise)": 8,
+      "SME Finance": 5,
+      "SBPL (Secured Business & Personal)": 4,
+      "Others": 3
+    },
+    "notes": "Vehicle finance remains dominant at ~54%. New businesses (CSEL, SME, SBPL) capped at ~15% of AUM. Unsecured loans capped at 8-10%.",
+    "source": "https://files.cholamandalam.com/Chola_Investor_presentation_Mar_25_d566880270.pdf"
+  },
+  "MMFS": {
+    "name": "Mahindra Finance",
+    "as_of": "Q4 FY25 (Mar 2025)",
+    "total_aum_cr": 119673,
+    "segments": {
+      "Passenger Vehicles": 40,
+      "Commercial Vehicles & CE": 22,
+      "Pre-owned Vehicles": 13,
+      "Tractors": 12,
+      "SME (incl LAP)": 5,
+      "Leasing & Others": 8
+    },
+    "notes": "Vehicle finance ~87% of AUM. Non-vehicle portfolio grew 30% YoY. Market leader in tractor financing.",
+    "source": "https://www.mahindrafinance.com/investor-relations/financial-information"
+  },
+  "LTFin": {
+    "name": "L&T Finance",
+    "as_of": "Q4 FY25 (Mar 2025)",
+    "total_aum_cr": 97000,
+    "segments": {
+      "Rural Business Finance": 22,
+      "Farmer Finance": 18,
+      "Two-Wheeler Finance": 15,
+      "Home Loans & LAP": 20,
+      "SME Finance": 10,
+      "Consumer Finance": 8,
+      "Wholesale / Defocused Book": 3,
+      "Others": 4
+    },
+    "notes": "Retail book is 97% of total AUM (up from 51% in Q4 FY22). Retail book 28% CAGR FY22-25. Entered gold loan biz via Paul Merchants acquisition.",
+    "source": "https://www.ltfinance.com/docs/default-source/investors/investor-presentation-q4fy25.pdf"
+  },
+  "TataCap": {
+    "name": "Tata Capital",
+    "as_of": "FY25 (Mar 2025)",
+    "total_aum_cr": 221950,
+    "segments": {
+      "Home Loans": 20,
+      "Loan Against Property (LAP)": 13,
+      "Personal Loans": 8,
+      "CV & Construction Equipment": 5,
+      "Two-Wheeler Loans": 3,
+      "Used Car Loans": 3,
+      "Business Loans": 5,
+      "Other Retail": 7,
+      "SME Lending": 24,
+      "Corporate Lending": 12
+    },
+    "notes": "Post TMFL merger. Retail 64%, SME 24%, Corporate 12%. Third largest diversified NBFC. No single product >20% of total gross loans.",
+    "source": "https://www.tatacapital.com/content/dam/tata-capital/pdf/investors-and-financial-reports/annual-reports/24-25/tata-capital-limited.pdf"
+  },
+  "SUF": {
+    "name": "Sundaram Finance",
+    "as_of": "Q4 FY25 (Mar 2025)",
+    "total_aum_cr": 51476,
+    "segments": {
+      "Commercial Vehicles": 46,
+      "Cars / Passenger Vehicles": 25,
+      "Construction Equipment": 11,
+      "Tractors": 8,
+      "Others (incl commercial lending)": 10
+    },
+    "notes": "AUM grew 17% YoY. Primary focus on CV and car financing. Used vehicles ~18% of portfolio.",
+    "source": "https://www.sundaramfinance.in/assets/app_docs/investor-info/financial_information/performance_highlights/2024-2025/fy25.pdf"
+  },
+  "HDB": {
+    "name": "HDB Financial Services",
+    "as_of": "Q4 FY25 (Mar 2025)",
+    "total_aum_cr": 107262,
+    "segments": {
+      "Enterprise Lending (MSME/LAP/Gold/SPL)": 39,
+      "Asset Finance (CV/CE/Tractor)": 38,
+      "Consumer Finance (CD/2W/Auto/PL)": 23
+    },
+    "notes": "~73% secured. Enterprise: Business loans, LAP, Gold, SPL. Asset Finance: CV, CE, Tractors. Consumer: Durables, 2W, auto, micro-lending.",
+    "source": "https://www.hdbfs.com/investor/Investors-presentation"
+  },
+  "Poonawalla": {
+    "name": "Poonawalla Fincorp",
+    "as_of": "Q4 FY25 (Mar 2025)",
+    "total_aum_cr": 35631,
+    "segments": {
+      "Personal Loans": 25,
+      "Pre-owned Car Finance": 20,
+      "Loan Against Property (LAP)": 18,
+      "Business Loans": 15,
+      "Supply Chain Finance": 3,
+      "NBFC Lending": 13,
+      "Others (Gold, CV, Consumer)": 6
+    },
+    "notes": "Secured:Unsecured ~57:43. AUM grew 42.5% YoY. Expanding into gold loans, CV loans, consumer durables. Mid-market segment growing.",
+    "source": "https://poonawallafincorp.com/documents/20121/0/Investor+Presentation+Q4+FY+25.pdf"
+  },
+  "SHTF": {
+    "name": "Shriram Finance",
+    "as_of": "Q4 FY25 (Mar 2025)",
+    "total_aum_cr": 263190,
+    "segments": {
+      "Commercial Vehicles (Used + New)": 46,
+      "Passenger Vehicles": 21,
+      "MSME": 14,
+      "Two-Wheelers": 6,
+      "Construction Equipment": 5,
+      "Gold Loans": 3,
+      "Personal Loans & Others": 5
+    },
+    "notes": "Second largest retail NBFC. CV dominated. Yield on advances 16.74%. AUM grew 17% YoY.",
+    "source": "https://cdn.shriramfinance.in/sfl-kalam/files/2025-02/SFL_Corporate-Presentation-December-2024.pdf"
+  },
+  "SBFC": {
+    "name": "SBFC Finance",
+    "as_of": "Q4 FY25 (Mar 2025)",
+    "total_aum_cr": 8747,
+    "segments": {
+      "Secured MSME Loans (LAP)": 83,
+      "Gold Loans": 17
+    },
+    "notes": "100% floating rate. Gold loan share maintained at 15-17%. Average LAP ticket size ~Rs 9 lakh. CRAR 36.1%.",
+    "source": "https://www.sbfc.com/investors"
+  },
+  "ABCLNBFC": {
+    "name": "Aditya Birla Finance (NBFC)",
+    "as_of": "Q4 FY25 (Mar 2025)",
+    "total_aum_cr": 126351,
+    "segments": {
+      "Retail Loans": 30,
+      "SME Loans": 20,
+      "HNI / Wealth Lending": 14,
+      "Large Corporate": 20,
+      "Mid-Corporate": 16
+    },
+    "notes": "Retail+SME+HNI = 64% of NBFC AUM. NBFC AUM grew 20% YoY. Udyog Plus (B2B MSME platform) crossed Rs 3,500 Cr. HFC AUM Rs 31,053 Cr (69% YoY growth).",
+    "source": "https://www.adityabirlacapital.com/-/media/ABCL/pdf/Quarterly-Results/Q4-FY-25/130525_Q4-FY25-results-investor-deck.ashx"
+  },
+  "Aavas": {
+    "name": "Aavas Financiers",
+    "as_of": "Q4 FY25 (Mar 2025)",
+    "total_aum_cr": 20420,
+    "segments": {
+      "Housing Loans": 68,
+      "Non-Housing (MSME + LAP)": 32
+    },
+    "notes": "AUM crossed Rs 20,000 Cr milestone. Avg ticket size Rs 7.9 lakh. Rajasthan 33% of AUM. CAR 44.5%.",
+    "source": "https://www.aavas.in/uploads/pdf/aavasinvestor-presentationq4-fy2025-42953184.pdf"
+  },
+  "HomeFirst": {
+    "name": "Home First Finance",
+    "as_of": "Q4 FY25 (Mar 2025)",
+    "total_aum_cr": 12713,
+    "segments": {
+      "Housing Loans": 84,
+      "Loan Against Property (LAP)": 16
+    },
+    "notes": "AUM grew 31.1% YoY. LAP share up from 8% in FY21 to 16% in FY25. 68% salaried borrowers. Gujarat ~29% of AUM. ROA 3.5%.",
+    "source": "https://homefirstindia.com/files/HomeFirst%20Investor%20Presentation%20Q4FY25.pdf"
+  },
+  "Aptus": {
+    "name": "Aptus Value Housing Finance",
+    "as_of": "Q4 FY25 (Mar 2025)",
+    "total_aum_cr": 10865,
+    "segments": {
+      "Housing Loans": 60,
+      "Non-Housing Loans": 40
+    },
+    "notes": "Standalone: HL 71%, NHL 29%. AFIPL subsidiary AUM Rs 2,952 Cr. ROTA 7.44%. GNPA 1.19%. AUM grew 25% YoY.",
+    "source": "https://www.aptusindia.com/investors-presentation/"
+  },
+  "Aadhar": {
+    "name": "Aadhar Housing Finance",
+    "as_of": "Q4 FY25 (Mar 2025)",
+    "total_aum_cr": 25531,
+    "segments": {
+      "Housing Loans": 74,
+      "Non-Housing (LAP / Micro LAP)": 26
+    },
+    "notes": "First low-income HFC to cross Rs 25,000 Cr. AUM grew 21% YoY. Non-HL share rising (was 16.8% in Q3FY25). Avg HL ticket Rs 15L, non-HL Rs 9L. ROTA 4.31%.",
+    "source": "https://aadharhousing.com/investor-relations/investor-meet-presentation"
+  },
+  "IndiaShelter": {
+    "name": "India Shelter Finance",
+    "as_of": "Q4 FY25 (Mar 2025)",
+    "total_aum_cr": 8189,
+    "segments": {
+      "Home Loans (Purchase/Construction)": 70,
+      "Home Improvement / Extension": 10,
+      "Loan Against Property (LAP)": 20
+    },
+    "notes": "AUM grew 35% YoY. 38% CAGR FY19-FY25. Targets ~30% growth. GNPA 1.0%. Focus on self-employed informal sector customers.",
+    "source": "https://www.indiashelter.in/investor-relations"
+  },
+  "LICHF": {
+    "name": "LIC Housing Finance",
+    "as_of": "Q4 FY25 (Mar 2025)",
+    "total_aum_cr": 307732,
+    "segments": {
+      "Individual Home Loans": 85,
+      "LAP / Non-Housing Retail": 10,
+      "Project Loans / Developer": 2,
+      "LRD / Others": 3
+    },
+    "notes": "IHL share risen from 77% (FY20) to 85% (FY25). 89% salaried borrowers. 95.5% retail. Affordable housing target 25% in 2 years. GNPA improved to 2.47%.",
+    "source": "https://cdn.lichousing.com/2025/06/f5460df3-investor_update_q4_fy2025.pdf"
+  },
+  "PNBHF": {
+    "name": "PNB Housing Finance",
+    "as_of": "Q4 FY25 (Mar 2025)",
+    "total_aum_cr": 80397,
+    "segments": {
+      "Prime Housing (Metro/Tier-1)": 47,
+      "Emerging Markets Housing": 19,
+      "Affordable Housing (Roshni)": 6,
+      "LAP / Non-Housing": 27,
+      "Corporate Book": 1
+    },
+    "notes": "Retail 99% of portfolio. Affordable+Emerging = 25% of retail, 40% of disbursements. Retail loan book target Rs 1 Lakh Cr by FY27. GNPA 1.08%.",
+    "source": "https://www.pnbhousing.com/investors/investor-presentations"
+  },
+  "CANF": {
+    "name": "Can Fin Homes",
+    "as_of": "Q4 FY25 (Mar 2025)",
+    "total_aum_cr": 38217,
+    "segments": {
+      "Housing Loans": 76,
+      "Non-Housing (LAP + CRE)": 24
+    },
+    "notes": "By NHB classification: Housing 89%, Non-housing 11%. 70% salaried/professional borrowers. Avg HL ticket Rs 24L. GNPA 0.87%. PAT grew 14% YoY.",
+    "source": "https://www.canfinhomes.com/Investor/investorspagecontent/Investor_Presentation"
+  },
+  "BajajHF": {
+    "name": "Bajaj Housing Finance",
+    "as_of": "Q4 FY25 (Mar 2025)",
+    "total_aum_cr": 114684,
+    "segments": {
+      "Home Loans (HL)": 56,
+      "Lease Rental Discounting (LRD)": 19,
+      "Developer Finance (DF)": 13,
+      "Loan Against Property (LAP)": 11,
+      "Others": 1
+    },
+    "notes": "AUM grew 26% YoY to Rs 1.15 Lakh Cr. HL salaried:self-employed:professional = 85:11:4. GNPA 0.29%. Part of Bajaj Finance consolidated numbers.",
+    "source": "https://www.bajajhousingfinance.in/documents/37350/6818897/Investor+Presentation.pdf"
+  },
+  "ABHF": {
+    "name": "Aditya Birla Housing Finance",
+    "as_of": "Q4 FY25 (Mar 2025)",
+    "total_aum_cr": 31053,
+    "segments": {
+      "Home Loans": 55,
+      "Loan Against Property (LAP)": 30,
+      "Others (LRD/Developer)": 15
+    },
+    "notes": "(E) HFC AUM grew 69% YoY and 16% QoQ. Part of Aditya Birla Capital group. Exact product split not available from web search.",
+    "source": "https://www.adityabirlacapital.com/-/media/ABCL/pdf/Quarterly-Results/Q4-FY-25/130525_Q4-FY25-results-investor-deck.ashx"
+  },
+  "MUTH": {
+    "name": "Muthoot Finance",
+    "as_of": "Q4 FY25 (Mar 2025)",
+    "total_aum_cr": 122000,
+    "segments": {
+      "Gold Loans": 84,
+      "Microfinance (Belstar)": 9,
+      "Housing Finance": 3,
+      "Vehicle Finance": 2,
+      "Personal Loans & Others": 2
+    },
+    "notes": "Standalone gold loan AUM Rs 1,02,956 Cr (crossed Rs 1 Lakh Cr milestone). Gold loans grew 41% YoY. Consolidated AUM Rs 1,22,000 Cr. S&P upgraded to BB+.",
+    "source": "https://www.muthootfinance.com/investor-presentation"
+  },
+  "MGFL": {
+    "name": "Manappuram Finance",
+    "as_of": "Q4 FY25 (Mar 2025)",
+    "total_aum_cr": 43300,
+    "segments": {
+      "Gold Loans": 59,
+      "Microfinance (Asirvad)": 17,
+      "Vehicle Finance": 11,
+      "MSME / Business Loans": 9,
+      "Housing Finance": 4
+    },
+    "notes": "Gold loan share increased from 51% (Mar 24) to 59% (Mar 25). MFI book declined (Rs 11,003 Cr to Rs 7,207 Cr). Mgmt targets gold at 75% of portfolio. Non-MFI grew 15.3%.",
+    "source": "https://www.manappuram.com/sites/default/files/2025-05/MFL%20IR%20Presentation%20Q4FY2025.V1-2.pdf"
+  },
+  "CREDAG": {
+    "name": "CreditAccess Grameen",
+    "as_of": "Q4 FY25 (Mar 2025)",
+    "total_aum_cr": 25000,
+    "segments": {
+      "Microfinance (Group Loans / JLG)": 86,
+      "Retail Finance": 14
+    },
+    "notes": "Largest MFI in India. 6.9% market share (gained 70bps in FY25). Retail finance growing to 14%+ of AUM. CRAR 26%. MFI sector faced headwinds in FY25.",
+    "source": "https://www.creditaccessgrameen.in/wp-content/uploads/2025/05/CreditAccess-Grameen_Investor-Presentation_Q4_FY-2024-25.pdf"
+  },
+  "Fusion": {
+    "name": "Fusion Microfinance (Fusion Finance)",
+    "as_of": "Q4 FY25 (Mar 2025) (E)",
+    "total_aum_cr": 10000,
+    "segments": {
+      "Microfinance (JLG / IGL)": 92,
+      "Top-up Loans": 5,
+      "Others": 3
+    },
+    "notes": "(E) Predominantly MFI. Web search unavailable for exact data. JLG loans to women borrowers in rural/semi-urban areas.",
+    "source": "Company investor relations page"
+  },
+  "Spandana": {
+    "name": "Spandana Sphoorty Financial",
+    "as_of": "Q4 FY25 (Mar 2025) (E)",
+    "total_aum_cr": 10500,
+    "segments": {
+      "Microfinance (Group Loans)": 85,
+      "Two-Wheeler Loans": 5,
+      "MSME / Business Loans": 5,
+      "Others (Consumer, Gold)": 5
+    },
+    "notes": "(E) Headquartered in Hyderabad. Diversifying into non-MFI products. Web search unavailable for exact FY25 data.",
+    "source": "Company investor relations page"
+  },
+  "Arman": {
+    "name": "Arman Financial Services",
+    "as_of": "Q4 FY25 (Mar 2025) (E)",
+    "total_aum_cr": 4500,
+    "segments": {
+      "Microfinance (via Namra Finance)": 70,
+      "MSME Loans": 20,
+      "Two-Wheeler Loans": 10
+    },
+    "notes": "(E) MFI operations via subsidiary Namra Finance. Growing MSME and 2W segments. Web search unavailable for exact data.",
+    "source": "Company investor relations page"
+  },
+  "FiveStar": {
+    "name": "Five Star Business Finance",
+    "as_of": "Q4 FY25 (Mar 2025)",
+    "total_aum_cr": 11877,
+    "segments": {
+      "Small Business Loans (secured by SORP)": 95,
+      "Others": 5
+    },
+    "notes": "~95% secured by SORP (Self-Occupied Residential Property). Avg ticket size Rs 3.86 lakh. Deep Tier 4-6 focus (76% AUM). 729 branches. Not a traditional MFI despite classification.",
+    "source": "https://fivestargroup.in/investors/"
+  },
+  "Satin": {
+    "name": "Satin Creditcare Network",
+    "as_of": "Q4 FY25 (Mar 2025) (E)",
+    "total_aum_cr": 9500,
+    "segments": {
+      "Microfinance (JLG Loans)": 80,
+      "Individual Loans": 8,
+      "MSME Loans": 7,
+      "Housing Finance (subsidiary)": 3,
+      "Others": 2
+    },
+    "notes": "(E) One of top MFIs. Diversifying beyond group lending. Housing finance via Satin Housing Finance subsidiary. Web search unavailable for exact data.",
+    "source": "Company investor relations page"
+  },
+  "AU SFB": {
+    "name": "AU Small Finance Bank",
+    "as_of": "Q4 FY25 (Mar 2025)",
+    "total_aum_cr": 115704,
+    "segments": {
+      "Wheels (Vehicle Finance)": 33,
+      "Mortgages (SBL + Home Loans)": 32,
+      "Commercial Banking": 25,
+      "MFI (Microfinance)": 5,
+      "Gold Loans": 2,
+      "Credit Cards + Personal Loans": 3
+    },
+    "notes": "GLP grew 20% YoY. Secured growth 25.3%, unsecured de-grew 17.6%. Yield on advances 14.4%. Applying for universal bank license.",
+    "source": "https://www.aubank.in/QR_Investor-Presentation_Quarter_4-2024_25-Q4FY25-AU-Earnings-Presentation.pdf"
+  },
+  "Equitas": {
+    "name": "Equitas Small Finance Bank",
+    "as_of": "Q4 FY25 (Mar 2025) (E)",
+    "total_aum_cr": 42000,
+    "segments": {
+      "Small Business Loans (SBL)": 30,
+      "Microfinance / JLG": 15,
+      "Vehicle Finance (Used CV)": 20,
+      "Affordable Housing": 12,
+      "MSE Finance": 10,
+      "Gold Loans": 5,
+      "Others (PL, Consumer)": 8
+    },
+    "notes": "(E) Web search unavailable. SBL historically largest segment. Diversified product mix. Focus on used CV, affordable housing, MSE.",
+    "source": "Company investor relations page"
+  },
+  "Ujjivan": {
+    "name": "Ujjivan Small Finance Bank",
+    "as_of": "Q4 FY25 (Mar 2025) (E)",
+    "total_aum_cr": 32000,
+    "segments": {
+      "Micro Banking (Group Loans)": 50,
+      "Affordable Housing": 18,
+      "MSE (Micro & Small Enterprise)": 12,
+      "FIG (Financial Institutions Group)": 6,
+      "Personal Loans": 6,
+      "Vehicle Loans": 4,
+      "Gold Loans & Others": 4
+    },
+    "notes": "(E) Micro banking historically ~50% of book. Diversifying into housing, MSE, personal loans. Web search unavailable for exact FY25 data.",
+    "source": "Company investor relations page"
+  },
+  "Jana SFB": {
+    "name": "Jana Small Finance Bank",
+    "as_of": "Q4 FY25 (Mar 2025) (E)",
+    "total_aum_cr": 28000,
+    "segments": {
+      "Micro Loans / JLG": 35,
+      "Affordable Housing": 20,
+      "MSME / Small Business": 18,
+      "Secured Business Loans": 12,
+      "Vehicle Finance": 5,
+      "Gold Loans & Others": 10
+    },
+    "notes": "(E) Transitioning from MFI-heavy to diversified. Growing secured book. Web search unavailable for exact FY25 data.",
+    "source": "Company investor relations page"
+  }
+}
