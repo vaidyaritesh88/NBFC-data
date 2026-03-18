@@ -194,6 +194,25 @@ loan_book_data = {
         "source": "ABCL Q4 FY25 Investor Presentation (13 May 2025), pages 17-19"
     },
 
+    "PIEL": {
+        "name": "Piramal Finance",
+        "as_of": "Q4 FY25 (Mar 2025)",
+        "total_aum_cr": 80689,
+        "segments": {
+            "Housing Loans": 33,                # Rs 26,661 Cr - Affordable, Mass affluent, Budget
+            "Loan Against Property (LAP)": 21,  # Rs 17,180 Cr - LAP+, Secured MSME
+            "Wholesale / Real Estate": 11,      # Rs 9,117 Cr - RE, CMML
+            "Salaried Personal Loans": 7,       # Rs 5,975 Cr
+            "Business Loans (MSME)": 5,         # Rs 4,247 Cr
+            "Used Car Finance": 5,              # Rs 4,039 Cr
+            "Digital Loans": 4,                 # Rs 2,898 Cr
+            "Legacy Book": 9,                   # Rs 6,920 Cr - SRs, AIFs, Land & receivables
+            "Others (MFI/LAMF/LAS)": 5,         # Rs 3,653 Cr
+        },
+        "notes": "Total AUM Rs 80,689 Cr. Retail+Wholesale 2.0 = 91% of AUM. Housing+LAP = 54% (secured retail). Legacy book declining (was 45% in FY22, now 9%). 517 branches.",
+        "source": "Investec Model / Piramal Finance Investor Presentation Q4 FY25"
+    },
+
     # ========================
     # AFFORDABLE HFCs
     # ========================

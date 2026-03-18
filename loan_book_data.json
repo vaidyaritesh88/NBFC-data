@@ -16,7 +16,6 @@
       "Gold Loans": 2,
       "Rural Sales Finance": 2
     },
-    "notes": "",
     "source": "https://cms-assets.bajajfinserv.in/is/content/bajajfinance/bajaj-finance-q4-fy25-international-investor-Presentationpdf"
   },
   "CIFC": {
@@ -160,14 +159,31 @@
     "as_of": "Q4 FY25 (Mar 2025)",
     "total_aum_cr": 126351,
     "segments": {
-      "Retail Loans": 30,
-      "SME Loans": 20,
-      "HNI / Wealth Lending": 14,
-      "Large Corporate": 20,
-      "Mid-Corporate": 16
+      "Secured Business (LAP/LRD/WCDL/LAS)": 46,
+      "Corporate / Mid-market": 32,
+      "Personal & Consumer": 12,
+      "Unsecured Business": 10
     },
-    "notes": "Retail+SME+HNI = 64% of NBFC AUM. NBFC AUM grew 20% YoY. Udyog Plus (B2B MSME platform) crossed Rs 3,500 Cr. HFC AUM Rs 31,053 Cr (69% YoY growth).",
-    "source": "https://www.adityabirlacapital.com/-/media/ABCL/pdf/Quarterly-Results/Q4-FY-25/130525_Q4-FY25-results-investor-deck.ashx"
+    "notes": "NBFC-only AUM (excl HFC Rs 31,053 Cr). ~74% secured. Retail+SME+HNI = 64% of AUM. AUM grew 20% YoY. RoA 2.27%.",
+    "source": "ABCL Q4 FY25 Investor Presentation (13 May 2025), pages 17-19"
+  },
+  "PIEL": {
+    "name": "Piramal Finance",
+    "as_of": "Q4 FY25 (Mar 2025)",
+    "total_aum_cr": 80689,
+    "segments": {
+      "Housing Loans": 33,
+      "Loan Against Property (LAP)": 21,
+      "Wholesale / Real Estate": 11,
+      "Salaried Personal Loans": 7,
+      "Business Loans (MSME)": 5,
+      "Used Car Finance": 5,
+      "Digital Loans": 4,
+      "Legacy Book": 9,
+      "Others (MFI/LAMF/LAS)": 5
+    },
+    "notes": "Total AUM Rs 80,689 Cr. Retail+Wholesale 2.0 = 91% of AUM. Housing+LAP = 54% (secured retail). Legacy book declining (was 45% in FY22, now 9%). 517 branches.",
+    "source": "Investec Model / Piramal Finance Investor Presentation Q4 FY25"
   },
   "Aavas": {
     "name": "Aavas Financiers",
@@ -202,7 +218,7 @@
     "notes": "Standalone: HL 71%, NHL 29%. AFIPL subsidiary AUM Rs 2,952 Cr. ROTA 7.44%. GNPA 1.19%. AUM grew 25% YoY.",
     "source": "https://www.aptusindia.com/investors-presentation/"
   },
-  "Aadhar": {
+  "AadharHF": {
     "name": "Aadhar Housing Finance",
     "as_of": "Q4 FY25 (Mar 2025)",
     "total_aum_cr": 25531,
@@ -328,7 +344,7 @@
     "notes": "Largest MFI in India. 6.9% market share (gained 70bps in FY25). Retail finance growing to 14%+ of AUM. CRAR 26%. MFI sector faced headwinds in FY25.",
     "source": "https://www.creditaccessgrameen.in/wp-content/uploads/2025/05/CreditAccess-Grameen_Investor-Presentation_Q4_FY-2024-25.pdf"
   },
-  "Fusion": {
+  "FusionMF": {
     "name": "Fusion Microfinance (Fusion Finance)",
     "as_of": "Q4 FY25 (Mar 2025) (E)",
     "total_aum_cr": 10000,
@@ -376,7 +392,7 @@
     "notes": "~95% secured by SORP (Self-Occupied Residential Property). Avg ticket size Rs 3.86 lakh. Deep Tier 4-6 focus (76% AUM). 729 branches. Not a traditional MFI despite classification.",
     "source": "https://fivestargroup.in/investors/"
   },
-  "Satin": {
+  "SatinCC": {
     "name": "Satin Creditcare Network",
     "as_of": "Q4 FY25 (Mar 2025) (E)",
     "total_aum_cr": 9500,
@@ -390,7 +406,7 @@
     "notes": "(E) One of top MFIs. Diversifying beyond group lending. Housing finance via Satin Housing Finance subsidiary. Web search unavailable for exact data.",
     "source": "Company investor relations page"
   },
-  "AU SFB": {
+  "AUSFB": {
     "name": "AU Small Finance Bank",
     "as_of": "Q4 FY25 (Mar 2025)",
     "total_aum_cr": 115704,
@@ -405,7 +421,7 @@
     "notes": "GLP grew 20% YoY. Secured growth 25.3%, unsecured de-grew 17.6%. Yield on advances 14.4%. Applying for universal bank license.",
     "source": "https://www.aubank.in/QR_Investor-Presentation_Quarter_4-2024_25-Q4FY25-AU-Earnings-Presentation.pdf"
   },
-  "Equitas": {
+  "EquitasSFB": {
     "name": "Equitas Small Finance Bank",
     "as_of": "Q4 FY25 (Mar 2025) (E)",
     "total_aum_cr": 42000,
@@ -421,7 +437,7 @@
     "notes": "(E) Web search unavailable. SBL historically largest segment. Diversified product mix. Focus on used CV, affordable housing, MSE.",
     "source": "Company investor relations page"
   },
-  "Ujjivan": {
+  "UjjivanSFB": {
     "name": "Ujjivan Small Finance Bank",
     "as_of": "Q4 FY25 (Mar 2025) (E)",
     "total_aum_cr": 32000,
@@ -437,7 +453,7 @@
     "notes": "(E) Micro banking historically ~50% of book. Diversifying into housing, MSE, personal loans. Web search unavailable for exact FY25 data.",
     "source": "Company investor relations page"
   },
-  "Jana SFB": {
+  "JanaSFB": {
     "name": "Jana Small Finance Bank",
     "as_of": "Q4 FY25 (Mar 2025) (E)",
     "total_aum_cr": 28000,
