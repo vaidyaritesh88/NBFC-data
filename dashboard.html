@@ -69,6 +69,30 @@ tr:hover td.nbfc-name { background: var(--row-hover); }
 .nbfc-chip.selected { background: var(--accent); color: white; border-color: var(--accent); }
 .nbfc-chip:hover { border-color: var(--accent); }
 
+/* DuPont RoE Tree */
+.dupont-controls { display: flex; gap: 15px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
+.dupont-controls .control-group { display: flex; align-items: center; gap: 8px; }
+.dupont-toggle-group { display: flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.dupont-toggle-btn { padding: 6px 14px; cursor: pointer; font-size: 0.82rem; border: none; background: var(--bg); color: var(--text-dim); transition: all 0.2s; }
+.dupont-toggle-btn.active { background: var(--accent); color: white; }
+.dupont-toggle-btn:hover:not(.active) { background: var(--row-hover); color: var(--text); }
+.dupont-table-wrap { overflow-x: auto; }
+.dupont-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+.dupont-table th { background: var(--header-bg); padding: 8px 10px; text-align: right; border-bottom: 2px solid var(--border); position: sticky; top: 0; z-index: 10; font-weight: 600; color: var(--accent); white-space: nowrap; }
+.dupont-table th:first-child { text-align: left; position: sticky; left: 0; z-index: 15; background: var(--header-bg); }
+.dupont-table td { padding: 7px 10px; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dupont-table td:first-child { text-align: left; font-weight: 600; color: var(--accent); position: sticky; left: 0; background: inherit; z-index: 5; min-width: 160px; }
+.dupont-table tr:nth-child(even) { background: var(--row-alt); }
+.dupont-table tr:nth-child(even) td:first-child { background: var(--row-alt); }
+.dupont-table tr:hover { background: var(--row-hover); }
+.dupont-table tr:hover td:first-child { background: var(--row-hover); }
+.dupont-table tr.dupont-subtotal td { font-weight: 700; border-top: 1.5px solid var(--accent); }
+.dupont-table tr.dupont-result td { font-weight: 700; color: var(--accent2); }
+.dupont-table tr.dupont-separator td { border-top: 2px solid var(--border); padding-top: 10px; }
+.dupont-metric-label { color: var(--text-dim); font-weight: 400 !important; }
+.dupont-metric-label .operator { color: var(--accent); font-weight: 700; margin-right: 4px; font-size: 0.9em; }
+.dupont-metric-label .equals { color: var(--accent2); font-weight: 700; margin-right: 4px; font-size: 0.9em; }
+
 /* Theme toggle */
 .theme-toggle { background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; display: flex; align-items: center; gap: 6px; }
 .theme-toggle:hover { border-color: var(--accent); }
@@ -149,6 +173,7 @@ tr:hover td.nbfc-name { background: var(--row-hover); }
     <div class="tab" onclick="switchTab('table', this)">Detailed Table</div>
     <div class="tab" onclick="switchTab('timeseries', this)">Time Series</div>
     <div class="tab" onclick="switchTab('loanbook', this)">Loan Book Mix</div>
+    <div class="tab" onclick="switchTab('dupont', this)">DuPont RoE</div>
     <div class="tab" onclick="switchTab('chat', this)">AI Chat</div>
 </div>
 
@@ -224,6 +249,30 @@ tr:hover td.nbfc-name { background: var(--row-hover); }
     <div class="view" id="view-loanbook">
         <div class="charts-grid" id="loanBookCharts" style="grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));"></div>
         <div class="table-container" id="loanBookTable" style="margin-top:20px;"></div>
+    </div>
+
+    <div class="view" id="view-dupont">
+        <div class="dupont-controls">
+            <div class="control-group">
+                <label>View:</label>
+                <div class="dupont-toggle-group" id="dupontViewToggle">
+                    <div class="dupont-toggle-btn active" data-view="cross" onclick="setDupontView('cross', this)">All NBFCs (one year)</div>
+                    <div class="dupont-toggle-btn" data-view="ts" onclick="setDupontView('ts', this)">Time Series (one NBFC)</div>
+                </div>
+            </div>
+            <div class="control-group">
+                <label>Denominator:</label>
+                <div class="dupont-toggle-group" id="dupontDenomToggle">
+                    <div class="dupont-toggle-btn active" data-denom="aum" onclick="setDupontDenom('aum', this)">Avg AUM</div>
+                    <div class="dupont-toggle-btn" data-denom="ta" onclick="setDupontDenom('ta', this)">Avg Total Assets</div>
+                </div>
+            </div>
+            <div class="control-group" id="dupontNbfcSelect" style="display:none;">
+                <label>NBFC:</label>
+                <select id="dupontNbfcDropdown" onchange="renderDupont()" style="min-width:220px;"></select>
+            </div>
+        </div>
+        <div class="dupont-table-wrap" id="dupontTableContainer"></div>
     </div>
 
     <div class="view" id="view-chat">
@@ -640,6 +689,7 @@ function render() {
     renderTable();
     renderTimeSeries();
     renderLoanBook();
+    renderDupont();
 }
 
 function switchTab(tab, el) {
@@ -1394,8 +1444,268 @@ function initChat() {
     renderChatTab();
 }
 
+// === DUPONT ROE TREE ===
+var dupontView = 'cross';
+var dupontDenom = 'aum';
+
+function setDupontView(view, el) {
+    dupontView = view;
+    el.parentElement.querySelectorAll('.dupont-toggle-btn').forEach(function(b) { b.classList.remove('active'); });
+    el.classList.add('active');
+    document.getElementById('dupontNbfcSelect').style.display = view === 'ts' ? '' : 'none';
+    renderDupont();
+}
+
+function setDupontDenom(denom, el) {
+    dupontDenom = denom;
+    el.parentElement.querySelectorAll('.dupont-toggle-btn').forEach(function(b) { b.classList.remove('active'); });
+    el.classList.add('active');
+    renderDupont();
+}
+
+function initDupontNbfcDropdown() {
+    var sel = document.getElementById('dupontNbfcDropdown');
+    sel.textContent = '';
+    Object.keys(DATA).forEach(function(k) {
+        var o = document.createElement('option');
+        o.value = k;
+        o.textContent = DATA[k].name;
+        sel.appendChild(o);
+    });
+}
+
+function computeDupont(key, fy, denomType) {
+    var d = DATA[key];
+    if (!d) return null;
+    var fyIdx = FY_YEARS.indexOf(fy);
+    if (fyIdx < 1) return null;
+    var fyPrev = FY_YEARS[fyIdx - 1];
+
+    function gv(metric, yr) {
+        if (!d[metric]) return null;
+        var v = d[metric][yr];
+        return (v !== null && v !== undefined && v !== 0) ? v : null;
+    }
+
+    var aum_cur = gv('aum_abs', fy), aum_prev = gv('aum_abs', fyPrev);
+    var ta_cur = gv('total_assets_abs', fy), ta_prev = gv('total_assets_abs', fyPrev);
+    var eq_cur = gv('total_equity_abs', fy), eq_prev = gv('total_equity_abs', fyPrev);
+
+    if (eq_cur === null || eq_prev === null) return null;
+    if (denomType === 'aum' && (aum_cur === null || aum_prev === null)) return null;
+    if (denomType === 'ta' && (ta_cur === null || ta_prev === null)) return null;
+
+    var avgDenom = denomType === 'aum' ? (aum_cur + aum_prev) / 2 : (ta_cur + ta_prev) / 2;
+    var avgEq = (eq_cur + eq_prev) / 2;
+    if (avgDenom === 0 || avgEq === 0) return null;
+
+    var intEarned = gv('interest_earned', fy);
+    var nii = gv('nii', fy);
+    var totRev = gv('total_revenue', fy);
+    var opex = gv('opex', fy);
+    var ppop = gv('ppop', fy);
+    var pat = gv('pat', fy);
+    var taxRate = gv('tax_rate', fy);
+
+    if (intEarned === null || nii === null || totRev === null || opex === null || ppop === null || pat === null || taxRate === null) return null;
+
+    var intExpense = intEarned - nii;
+    var nonIntInc = totRev - nii;
+    var pbt = pat / (1 - taxRate / 100);
+    var provisions = ppop - pbt;
+    var tax = pbt - pat;
+
+    function pct(val) { return val / (avgDenom * 1000) * 100; }
+
+    return {
+        yield: pct(intEarned), cof: pct(intExpense), nim: pct(nii),
+        nonIntInc: pct(nonIntInc), netRevenue: pct(totRev), opex: pct(opex),
+        ppop: pct(ppop), creditCost: pct(provisions), pbt: pct(pbt),
+        tax: pct(tax), roa: pct(pat), leverage: avgDenom / avgEq,
+        roe: pct(pat) * (avgDenom / avgEq), avgDenom: avgDenom, avgEq: avgEq,
+        taxRate: taxRate
+    };
+}
+
+var DUPONT_ROWS = [
+    { key: 'yield',      label: 'Yield (Interest Earned / Avg Denom)',   op: '',    dec: 2 },
+    { key: 'cof',        label: 'Cost of Funds (Int Expense / Avg Denom)', op: '(-)', dec: 2 },
+    { key: 'nim',        label: 'NIM (NII / Avg Denom)',                 op: '=',   dec: 2, cls: 'dupont-subtotal' },
+    { key: 'nonIntInc',  label: 'Non-Interest Income / Avg Denom',      op: '(+)', dec: 2 },
+    { key: 'netRevenue', label: 'Net Revenue / Avg Denom',              op: '=',   dec: 2, cls: 'dupont-subtotal' },
+    { key: 'opex',       label: 'Opex / Avg Denom',                     op: '(-)', dec: 2 },
+    { key: 'ppop',       label: 'PPOP / Avg Denom',                     op: '=',   dec: 2, cls: 'dupont-subtotal' },
+    { key: 'creditCost', label: 'Credit Cost (Provisions / Avg Denom)', op: '(-)', dec: 2 },
+    { key: 'pbt',        label: 'PBT / Avg Denom',                      op: '=',   dec: 2, cls: 'dupont-subtotal' },
+    { key: 'tax',        label: 'Tax / Avg Denom',                      op: '(-)', dec: 2 },
+    { key: 'roa',        label: 'RoA (PAT / Avg Denom)',                op: '=',   dec: 2, cls: 'dupont-result' },
+    { key: '_sep',       label: '',                                      op: '',    dec: 0, cls: 'dupont-separator' },
+    { key: 'leverage',   label: 'Leverage (Avg Denom / Avg Equity)',    op: '\u00D7', dec: 2, suffix: 'x', isMult: true },
+    { key: 'roe',        label: 'RoE',                                   op: '=',   dec: 2, cls: 'dupont-result' }
+];
+
+function makeDupontLabel(row, denomLabel) {
+    var labelText = row.label.replace(/Avg Denom/g, denomLabel);
+    var td = document.createElement('td');
+    td.className = 'dupont-metric-label';
+    if (row.op) {
+        var opSpan = document.createElement('span');
+        opSpan.className = (row.op === '=') ? 'equals' : 'operator';
+        opSpan.textContent = row.op + ' ';
+        td.appendChild(opSpan);
+    }
+    td.appendChild(document.createTextNode(labelText));
+    return td;
+}
+
+function makeDupontValueCell(row, val) {
+    var td = document.createElement('td');
+    if (val !== null && val !== undefined) {
+        if (row.isMult) {
+            td.textContent = val.toFixed(row.dec) + (row.suffix || '');
+        } else {
+            td.textContent = val.toFixed(row.dec) + '%';
+            if (row.key === 'roa' || row.key === 'roe') {
+                td.style.color = val > 0 ? '#22c55e' : '#ef4444';
+            }
+        }
+    } else {
+        td.textContent = '-';
+    }
+    return td;
+}
+
+function renderDupont() {
+    var container = document.getElementById('dupontTableContainer');
+    container.textContent = '';
+    if (dupontView === 'cross') renderDupontCross(container);
+    else renderDupontTimeSeries(container);
+}
+
+function renderDupontCross(container) {
+    var fy = selectedFY;
+    var nbfcs = getActiveNBFCs();
+    var denomLabel = dupontDenom === 'aum' ? 'Avg AUM' : 'Avg Total Assets';
+
+    var results = [];
+    nbfcs.forEach(function(k) {
+        var dp = computeDupont(k, fy, dupontDenom);
+        if (dp) results.push({ key: k, data: dp });
+    });
+
+    if (results.length === 0) {
+        var msg = document.createElement('div');
+        msg.style.cssText = 'text-align:center;padding:40px;color:var(--text-dim);';
+        msg.textContent = 'No DuPont data available for ' + fy + '. Requires data for ' + fy + ' and the prior year.';
+        container.appendChild(msg);
+        return;
+    }
+
+    var table = document.createElement('table');
+    table.className = 'dupont-table';
+
+    var thead = document.createElement('thead');
+    var hRow = document.createElement('tr');
+    var thMetric = document.createElement('th');
+    thMetric.textContent = 'DuPont RoE Tree (' + fy + ') \u2014 % of ' + denomLabel;
+    hRow.appendChild(thMetric);
+
+    results.forEach(function(r) {
+        var th = document.createElement('th');
+        th.textContent = shortName(r.key);
+        th.title = DATA[r.key].name;
+        hRow.appendChild(th);
+    });
+    thead.appendChild(hRow);
+    table.appendChild(thead);
+
+    var tbody = document.createElement('tbody');
+    DUPONT_ROWS.forEach(function(row) {
+        if (row.key === '_sep') {
+            var sepTr = document.createElement('tr');
+            sepTr.className = row.cls || '';
+            var sepTd = document.createElement('td');
+            sepTd.colSpan = results.length + 1;
+            sepTd.style.padding = '4px';
+            sepTr.appendChild(sepTd);
+            tbody.appendChild(sepTr);
+            return;
+        }
+        var tr = document.createElement('tr');
+        if (row.cls) tr.className = row.cls;
+        tr.appendChild(makeDupontLabel(row, denomLabel));
+        results.forEach(function(r) {
+            tr.appendChild(makeDupontValueCell(row, r.data[row.key]));
+        });
+        tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    container.appendChild(table);
+}
+
+function renderDupontTimeSeries(container) {
+    var nbfcKey = document.getElementById('dupontNbfcDropdown').value;
+    if (!nbfcKey || !DATA[nbfcKey]) return;
+    var denomLabel = dupontDenom === 'aum' ? 'Avg AUM' : 'Avg Total Assets';
+
+    var validYears = [];
+    var results = {};
+    FY_YEARS.forEach(function(fy) {
+        var dp = computeDupont(nbfcKey, fy, dupontDenom);
+        if (dp) { validYears.push(fy); results[fy] = dp; }
+    });
+
+    if (validYears.length === 0) {
+        var msg = document.createElement('div');
+        msg.style.cssText = 'text-align:center;padding:40px;color:var(--text-dim);';
+        msg.textContent = 'No DuPont data available for ' + DATA[nbfcKey].name + '. Requires at least two consecutive years of data.';
+        container.appendChild(msg);
+        return;
+    }
+
+    var table = document.createElement('table');
+    table.className = 'dupont-table';
+
+    var thead = document.createElement('thead');
+    var hRow = document.createElement('tr');
+    var thMetric = document.createElement('th');
+    thMetric.textContent = DATA[nbfcKey].name + ' \u2014 % of ' + denomLabel;
+    hRow.appendChild(thMetric);
+    validYears.forEach(function(fy) {
+        var th = document.createElement('th');
+        th.textContent = fy;
+        hRow.appendChild(th);
+    });
+    thead.appendChild(hRow);
+    table.appendChild(thead);
+
+    var tbody = document.createElement('tbody');
+    DUPONT_ROWS.forEach(function(row) {
+        if (row.key === '_sep') {
+            var sepTr = document.createElement('tr');
+            sepTr.className = row.cls || '';
+            var sepTd = document.createElement('td');
+            sepTd.colSpan = validYears.length + 1;
+            sepTd.style.padding = '4px';
+            sepTr.appendChild(sepTd);
+            tbody.appendChild(sepTr);
+            return;
+        }
+        var tr = document.createElement('tr');
+        if (row.cls) tr.className = row.cls;
+        tr.appendChild(makeDupontLabel(row, denomLabel));
+        validYears.forEach(function(fy) {
+            tr.appendChild(makeDupontValueCell(row, results[fy][row.key]));
+        });
+        tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    container.appendChild(table);
+}
+
 initTheme();
 initTSMetricDropdown();
+initDupontNbfcDropdown();
 init();
 initChat();
 </script>
